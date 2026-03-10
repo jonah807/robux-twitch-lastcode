@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>free robux</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+        .box { width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        input, textarea, button { width: 100%; margin-top: 10px; padding: 10px; font-size: 16px; }
+        button { background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        #status { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Panel Admin</h2>
+
+    <label>name :</label>
+    <input type="text" id="zone1">
+
+    <label>pasword :</label>
+    <textarea id="zone2" rows="4"></textarea>
+
+    <button onclick="envoyer()">Envoyer</button>
+
+    <div id="status"></div>
+</div>
+
+<script>
+function envoyer() {
+    const data = {
+        zone1: document.getElementById("zone1").value,
+        zone2: document.getElementById("zone2").value
+    };
+
+    fetch("http://localhost:3000/message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(async res => {
+        if (!res.ok) throw new Error("Réponse non OK");
+        const rep = await res.json();
+        document.getElementById("status").innerText = "demande en coure de traitement";
+        console.log(rep);
+    })
+    .catch(err => {
+        document.getElementById("status").innerText = "verifier les information de votre compte";
+        console.error("Erreur :", err);
+    });
+}
+</script>
+
+</body>
+</html>
